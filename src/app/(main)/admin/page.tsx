@@ -74,88 +74,95 @@ export default function AdminDashboard() {
       <Row gutter={[24, 24]}>
         {/* Stats Cards */}
         <Col xs={24} sm={8}>
-          <Card className="glass-card animate-fade-up delay-100" variant="borderless">
+          <Card className="premium-card animate-fade-up delay-100" variant="borderless" styles={{ body: { padding: 24 } }}>
             <Statistic 
-                title={<Text type="secondary">Total Users</Text>} 
+                title={<Text type="secondary" style={{ fontSize: 13, letterSpacing: '0.5px' }}>TOTAL USERS</Text>} 
                 value={totalUsers} 
                 prefix={
-                    <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginRight: 8 }}>
-                        <UserOutlined style={{ color: 'white', fontSize: 16 }} />
+                    <div className="animate-pulse-slow" style={{ width: 40, height: 40, borderRadius: 12, background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                        <UserOutlined style={{ color: '#3b82f6', fontSize: 20 }} />
                     </div>
                 }
-                styles={{ content: { color: 'white', fontWeight: 700 } }}
+                styles={{ content: { color: 'white', fontWeight: 700, fontFamily: 'var(--font-outfit)', fontSize: 32 } }}
             />
-            <div style={{ marginTop: 8 }}>
-                 <Text style={{ color: '#75FF75', fontSize: 12 }}><ArrowUpOutlined /> 12% </Text>
-                 <Text type="secondary" style={{ fontSize: 12 }}> vs last month</Text>
+            <div style={{ marginTop: 12, display: 'flex', alignItems: 'center' }}>
+                 <div style={{ background: 'rgba(16, 185, 129, 0.15)', padding: '2px 8px', borderRadius: 20 }}>
+                    <Text style={{ color: '#10b981', fontSize: 12, fontWeight: 600 }}><ArrowUpOutlined /> 12%</Text>
+                 </div>
+                 <Text type="secondary" style={{ fontSize: 12, marginLeft: 8 }}> vs last month</Text>
             </div>
           </Card>
         </Col>
         <Col xs={24} sm={8}>
-          <Card className="glass-card animate-fade-up delay-200" variant="borderless">
+          <Card className="premium-card animate-fade-up delay-200" variant="borderless" styles={{ body: { padding: 24 } }}>
              <Statistic 
-                title={<Text type="secondary">Active Users</Text>} 
+                title={<Text type="secondary" style={{ fontSize: 13, letterSpacing: '0.5px' }}>ACTIVE USERS</Text>} 
                 value={activeUsers} 
                 prefix={
-                    <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginRight: 8 }}>
-                        <CheckCircleOutlined style={{ color: 'white', fontSize: 16 }} />
+                    <div className="animate-pulse-slow" style={{ width: 40, height: 40, borderRadius: 12, background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                        <CheckCircleOutlined style={{ color: '#60a5fa', fontSize: 20 }} />
                     </div>
                 }
-                styles={{ content: { color: 'white', fontWeight: 700 } }}
+                styles={{ content: { color: 'white', fontWeight: 700, fontFamily: 'var(--font-outfit)', fontSize: 32 } }}
             />
-             <div style={{ marginTop: 8 }}>
-                 <Text style={{ color: '#75FF75', fontSize: 12 }}><ArrowUpOutlined /> 5% </Text>
-                 <Text type="secondary" style={{ fontSize: 12 }}> vs last month</Text>
+             <div style={{ marginTop: 12, display: 'flex', alignItems: 'center' }}>
+                 <div style={{ background: 'rgba(16, 185, 129, 0.15)', padding: '2px 8px', borderRadius: 20 }}>
+                    <Text style={{ color: '#10b981', fontSize: 12, fontWeight: 600 }}><ArrowUpOutlined /> 5%</Text>
+                 </div>
+                 <Text type="secondary" style={{ fontSize: 12, marginLeft: 8 }}> vs last month</Text>
             </div>
           </Card>
         </Col>
         <Col xs={24} sm={8}>
-          <Card className="glass-card animate-fade-up delay-300" variant="borderless">
+          <Card className="premium-card animate-fade-up delay-300" variant="borderless" styles={{ body: { padding: 24 } }}>
             <Statistic 
-                title={<Text type="secondary">Pending Approval</Text>} 
+                title={<Text type="secondary" style={{ fontSize: 13, letterSpacing: '0.5px' }}>PENDING APPROVAL</Text>} 
                 value={pendingUsers} 
                 prefix={
-                    <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginRight: 8 }}>
-                        <ClockCircleOutlined style={{ color: 'white', fontSize: 16 }} />
+                    <div className="animate-pulse-slow" style={{ width: 40, height: 40, borderRadius: 12, background: 'rgba(251, 191, 36, 0.1)', border: '1px solid rgba(251, 191, 36, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                        <ClockCircleOutlined style={{ color: '#fbbf24', fontSize: 20 }} />
                     </div>
                 }
-                styles={{ content: { color: 'white', fontWeight: 700 } }}
+                styles={{ content: { color: 'white', fontWeight: 700, fontFamily: 'var(--font-outfit)', fontSize: 32 } }}
             />
-            <div style={{ marginTop: 8 }}>
-                 <Text style={{ color: '#FF754C', fontSize: 12 }}><ArrowDownOutlined /> 2% </Text>
-                 <Text type="secondary" style={{ fontSize: 12 }}> vs last month</Text>
+            <div style={{ marginTop: 12, display: 'flex', alignItems: 'center' }}>
+                 <div style={{ background: 'rgba(239, 68, 68, 0.15)', padding: '2px 8px', borderRadius: 20 }}>
+                     <Text style={{ color: '#ef4444', fontSize: 12, fontWeight: 600 }}><ArrowDownOutlined /> 2%</Text>
+                 </div>
+                 <Text type="secondary" style={{ fontSize: 12, marginLeft: 8 }}> vs last month</Text>
             </div>
           </Card>
         </Col>
 
         {/* Charts Section */}
         <Col xs={24} lg={16} className="animate-fade-up delay-400">
-            <Card variant="borderless" className="glass-card" title={<Title level={4} className="animate-scale" style={{ color: 'white', margin: 0 }}>User Growth</Title>}>
+            <Card variant="borderless" className="premium-card" title={<Title level={4} className="animate-scale" style={{ color: 'white', margin: 0, fontFamily: 'var(--font-outfit)' }}>User Growth</Title>}>
                 <div style={{ height: 300, width: '100%' }}>
                     <ResponsiveContainer width="100%" height="100%">
                         <AreaChart data={dataGrowth}>
                             <defs>
                                 <linearGradient id="colorUsers" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.8}/>
+                                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.8}/>
                                     <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
                                 </linearGradient>
                             </defs>
                             <CartesianGrid strokeDasharray="3 3" stroke="#272B30" vertical={false} />
-                            <XAxis dataKey="name" stroke="#808191" axisLine={false} tickLine={false} />
-                            <YAxis stroke="#808191" axisLine={false} tickLine={false} />
+                            <XAxis dataKey="name" stroke="#52525b" axisLine={false} tickLine={false} tick={{ fontSize: 12 }} />
+                            <YAxis stroke="#52525b" axisLine={false} tickLine={false} tick={{ fontSize: 12 }} />
                             <Tooltip 
-                                contentStyle={{ backgroundColor: '#1A1D1F', border: '1px solid #272B30', borderRadius: 8 }}
+                                contentStyle={{ backgroundColor: '#111315', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, boxShadow: '0 4px 20px rgba(0,0,0,0.5)' }}
                                 itemStyle={{ color: 'white' }}
+                                cursor={{ stroke: '#3b82f6', strokeWidth: 1, strokeDasharray: '4 4' }}
                             />
-                            <Area type="monotone" dataKey="users" stroke="#8b5cf6" strokeWidth={3} fillOpacity={1} fill="url(#colorUsers)" />
+                            <Area type="monotone" dataKey="users" stroke="#3b82f6" strokeWidth={3} fillOpacity={1} fill="url(#colorUsers)" />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
             </Card>
         </Col>
         <Col xs={24} lg={8} className="animate-fade-up delay-500">
-             <Card variant="borderless" className="glass-card" title={<Title level={4} className="animate-scale" style={{ color: 'white', margin: 0 }}>User Status</Title>}>
-                <div style={{ height: 300, width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+             <Card variant="borderless" className="premium-card" title={<Title level={4} className="animate-scale" style={{ color: 'white', margin: 0, fontFamily: 'var(--font-outfit)' }}>User Status</Title>}>
+                <div style={{ height: 300, width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'relative' }}>
                     <ResponsiveContainer width="100%" height="100%">
                         <PieChart>
                             <Pie
@@ -167,28 +174,28 @@ export default function AdminDashboard() {
                                 stroke="none"
                             >
                                 {statusData.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={index === 0 ? '#8b5cf6' : '#3b82f6'} />
+                                    <Cell key={`cell-${index}`} fill={index === 0 ? '#3b82f6' : '#272B30'} />
                                 ))}
                             </Pie>
                             <Tooltip 
-                                contentStyle={{ backgroundColor: '#1A1D1F', border: '1px solid #272B30', borderRadius: 8 }}
+                                contentStyle={{ backgroundColor: '#111315', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12 }}
                                 itemStyle={{ color: 'white' }}
                             />
-                            <text x="50%" y="50%" textAnchor="middle" dominantBaseline="middle">
-                                <tspan x="50%" dy="-1em" fontSize="14" fill="#808191">Total</tspan>
-                                <tspan x="50%" dy="1.5em" fontSize="24" fontWeight="bold" fill="white">{totalUsers}</tspan>
-                            </text>
                         </PieChart>
                     </ResponsiveContainer>
+                    <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center' }}>
+                        <div style={{ fontSize: 12, color: '#a1a1aa' }}>Total</div>
+                        <div style={{ fontSize: 32, fontWeight: 700, color: 'white', fontFamily: 'var(--font-outfit)' }}>{totalUsers}</div>
+                    </div>
                 </div>
-                 <div style={{ display: 'flex', justifyContent: 'center', gap: 24, marginTop: -20 }}>
+                 <div style={{ display: 'flex', justifyContent: 'center', gap: 24, marginTop: -20, paddingBottom: 24 }}>
                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                         <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#8b5cf6' }} />
-                         <Text style={{ color: '#808191' }}>Active</Text>
+                         <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#3b82f6', boxShadow: '0 0 10px rgba(59, 130, 246, 0.5)' }} />
+                         <Text style={{ color: '#a1a1aa', fontSize: 12 }}>Active</Text>
                      </div>
                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                         <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#3b82f6' }} />
-                         <Text style={{ color: '#808191' }}>Pending</Text>
+                         <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#272B30' }} />
+                         <Text style={{ color: '#a1a1aa', fontSize: 12 }}>Pending</Text>
                      </div>
                  </div>
             </Card>

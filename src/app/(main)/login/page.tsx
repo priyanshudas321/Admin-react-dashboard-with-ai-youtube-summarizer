@@ -52,19 +52,19 @@ export default function LoginPage() {
   };
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: 'radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000 100%)', overflow: 'hidden' }}>
+    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#000000', overflow: 'hidden' }}>
       
       {/* Background Ambience */}
-      <div className="animate-float" style={{ position: 'absolute', top: '20%', left: '20%', width: 300, height: 300, background: '#8b5cf6', borderRadius: '50%', filter: 'blur(100px)', opacity: 0.2, zIndex: 0 }} />
-      <div className="animate-float delay-500" style={{ position: 'absolute', bottom: '20%', right: '20%', width: 250, height: 250, background: '#3b82f6', borderRadius: '50%', filter: 'blur(100px)', opacity: 0.2, zIndex: 0 }} />
+      <div className="animate-float" style={{ position: 'absolute', top: '20%', left: '20%', width: 300, height: 300, background: '#3b82f6', borderRadius: '50%', filter: 'blur(100px)', opacity: 0.2, zIndex: 0 }} />
+      <div className="animate-float delay-500" style={{ position: 'absolute', bottom: '20%', right: '20%', width: 250, height: 250, background: '#60a5fa', borderRadius: '50%', filter: 'blur(100px)', opacity: 0.2, zIndex: 0 }} />
 
       <div className="" style={{ position: 'relative', zIndex: 1, width: 400 }}>
-        <Card className="glass-card animate-neon-border" style={{ width: '100%', position: 'relative' }}>
+        <Card className="premium-card animate-neon-border" style={{ width: '100%', position: 'relative' }}>
         <Link href="/" style={{ position: 'absolute', top: 20, left: 24, color: '#808191', display: 'flex', alignItems: 'center', gap: 4 }}>
              <ArrowLeftOutlined className="active-scale" /> Back
          </Link>
         <div style={{ textAlign: 'center', marginBottom: 24, marginTop: 10 }}>
-          <Title level={3} className="animate-fade-up delay-100" style={{ margin: 0 }}>Welcome Back</Title>
+          <Title level={3} className="animate-fade-up delay-100" style={{ margin: 0, fontFamily: 'var(--font-outfit)' }}>Welcome Back</Title>
           <Text type="secondary" className="animate-fade-up delay-200" style={{ display: 'block' }}>Please sign in to continue</Text>
         </div>
 
@@ -116,13 +116,13 @@ export default function LoginPage() {
           </Form.Item>
 
           <Form.Item className="animate-fade-up delay-500">
-            <Button type="primary" htmlType="submit" loading={loading} block className="active-scale animate-sheen animate-glow" style={{ border: 'none' }}>
+            <Button type="primary" htmlType="submit" loading={loading} block className="active-scale animate-sheen animate-glow" style={{ border: 'none', background: '#3b82f6' }}>
               Log in
             </Button>
           </Form.Item>
           
           <div style={{ textAlign: 'center' }} className="animate-fade-up delay-500">
-            <Text>Don't have an account? <Link href="/signup" style={{ color: '#8b5cf6' }}>Sign up</Link></Text>
+            <Text>Don't have an account? <Link href="/signup" style={{ color: '#3b82f6' }}>Sign up</Link></Text>
           </div>
         </Form>
       </Card>

@@ -11,7 +11,8 @@ import {
   MenuFoldOutlined,
   RocketOutlined,
   ProfileOutlined,
-  YoutubeOutlined
+  YoutubeOutlined,
+  FolderOutlined,
 } from '@ant-design/icons';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -71,6 +72,25 @@ export default function DashboardLayout({
     fetchUser();
   }, [router, pathname, isPublicPage]);
 
+  // Fetch Workspace Name if in workspace Detail view
+  const [workspaceName, setWorkspaceName] = useState<string | null>(null);
+  
+  useEffect(() => {
+      const match = pathname.match(/\/dashboard\/workspaces\/(\d+)/);
+      if (match) {
+          const id = parseInt(match[1]);
+          // Import dynamically to avoid server action issues if any, or just call it
+          import('@/lib/rag-actions').then(async ({ getWorkspace }) => {
+              const res = await getWorkspace(id);
+              if (res.success && res.workspace) {
+                  setWorkspaceName(res.workspace.name);
+              }
+          });
+      } else {
+          setWorkspaceName(null);
+      }
+  }, [pathname]);
+
   // Dynamic Dashboard Link based on Role
   const dashboardPath = user?.role === 'admin' ? '/admin' : '/dashboard';
 
@@ -89,6 +109,7 @@ export default function DashboardLayout({
       className: `animate-fade-up delay-150 ${pathname === '/dashboard/ai-notes' ? 'glass-card' : ''}`,
       style: { margin: '4px 0', borderRadius: 8 }
     },
+
     // Add more items based on role if needed
   ];
 
@@ -103,6 +124,14 @@ export default function DashboardLayout({
           style: { margin: '4px 0', borderRadius: 8 }
       });
   }
+
+  menuItems.push({
+      key: '/dashboard/workspaces',
+      icon: <FolderOutlined />, // Using FolderOutlined for workspaces
+      label: <Link href="/dashboard/workspaces">AI Workspaces</Link>,
+      className: `animate-fade-up delay-200 ${pathname.includes('/dashboard/workspaces') ? 'glass-card' : ''}`,
+      style: { margin: '4px 0', borderRadius: 8 }
+  });
 
   menuItems.push({
       key: '/settings',
@@ -153,38 +182,37 @@ export default function DashboardLayout({
     <Layout style={{ minHeight: '100vh', background: 'transparent', position: 'relative', overflow: 'hidden' }}>
       {/* Global Background Blobs */}
       <div 
-        className="animate-float" 
-        style={{ 
-            position: 'absolute', 
-            top: '10%', 
-            left: '5%', 
-            width: 500, 
-            height: 500, 
-            background: '#6C5DD3', 
-            borderRadius: '50%', 
-            filter: 'blur(150px)', 
-            opacity: 0.1, 
-            pointerEvents: 'none',
-            zIndex: 0,
-            transform: `translate(${mousePos.x * -2}px, ${mousePos.y * -2}px)`
-        }} 
+        className="animate-float"
+        style={{
+          position: 'fixed',
+          top: mousePos.y * 0.03 - 100,
+          left: mousePos.x * 0.02 - 100,
+          width: '50vw',
+          height: '50vw',
+          background: 'radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(0,0,0,0) 70%)',
+          borderRadius: '50%',
+          filter: 'blur(60px)',
+          zIndex: 0,
+          pointerEvents: 'none',
+          transition: 'top 0.5s ease-out, left 0.5s ease-out'
+        }}
       />
+      
+      {/* Secondary ambient blob */}
       <div 
-        className="animate-float delay-500" 
-        style={{ 
-            position: 'absolute', 
-            bottom: '10%', 
-            right: '10%', 
-            width: 600, 
-            height: 600, 
-            background: '#3b82f6', 
-            borderRadius: '50%', 
-            filter: 'blur(150px)', 
-            opacity: 0.1, 
-            pointerEvents: 'none',
-            zIndex: 0,
-            transform: `translate(${mousePos.x * 2}px, ${mousePos.y * 2}px)`
-        }} 
+        className="animate-pulse-slow"
+        style={{
+          position: 'fixed',
+          bottom: '-10%',
+          right: '-10%',
+          width: '40vw',
+          height: '40vw',
+          background: 'radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, rgba(0,0,0,0) 70%)',
+          borderRadius: '50%',
+          filter: 'blur(80px)',
+          zIndex: 0,
+          pointerEvents: 'none'
+        }}
       />
 
       <Sider 
@@ -194,7 +222,6 @@ export default function DashboardLayout({
         width={250}
         style={{ 
             background: 'transparent', 
-            borderRight: '1px solid rgba(255, 255, 255, 0.08)',
             position: 'fixed',
             height: '100vh',
             left: 0,
@@ -207,9 +234,8 @@ export default function DashboardLayout({
             alignItems: 'center', 
             justifyContent: collapsed ? 'center' : 'flex-start', 
             padding: collapsed ? 0 : '0 24px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
         }}>
-            <RocketOutlined style={{ fontSize: 24, color: '#8b5cf6' }} className="animate-scale" />
+            <RocketOutlined style={{ fontSize: 24, color: '#3b82f6' }} className="animate-scale" />
             {!collapsed && (
                 <Title level={4} className="animate-scale" style={{ margin: '0 0 0 12px', color: 'white', fontWeight: 700, fontFamily: 'var(--font-outfit)' }}>
                     Gatekeeper
@@ -249,7 +275,6 @@ export default function DashboardLayout({
             padding: '0 24px', 
             background: 'rgba(5, 5, 5, 0.5)', /* Slight backdrop for readability */
             backdropFilter: 'blur(10px)',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -271,7 +296,11 @@ export default function DashboardLayout({
                 }}
             />
             <Title level={4} className="animate-scale" style={{ margin: 0, color: 'white', fontFamily: 'var(--font-outfit)' }}>
-                {pathname.includes('/admin') ? 'Admin Portal' : pathname === '/dashboard' ? 'User Dashboard' : pathname === '/dashboard/ai-notes' ? 'AI YouTube Summarizer' : pathname.split('/').pop()?.charAt(0).toUpperCase()! + pathname.split('/').pop()?.slice(1)!}
+                {pathname.includes('/admin') ? 'Admin Portal' : 
+                 pathname === '/dashboard' ? 'User Dashboard' : 
+                 pathname === '/dashboard/ai-notes' ? 'AI YouTube Summarizer' : 
+                 workspaceName ? `Workspace / ${workspaceName}` :
+                 pathname.split('/').pop()?.charAt(0).toUpperCase()! + pathname.split('/').pop()?.slice(1)!}
             </Title>
           </Space>
           <Space size="large">
@@ -280,7 +309,7 @@ export default function DashboardLayout({
                 <Text type="secondary" style={{ fontSize: 12, color: '#a1a1aa' }}>{user?.email}</Text>
             </div>
             <Dropdown menu={userMenu} placement="bottomRight">
-                <Avatar size="large" icon={<UserOutlined />} style={{ background: 'linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%)', cursor: 'pointer', border: 'none' }} />
+                <Avatar size="large" icon={<UserOutlined />} style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%)', cursor: 'pointer', border: 'none' }} />
             </Dropdown>
           </Space>
         </Header>

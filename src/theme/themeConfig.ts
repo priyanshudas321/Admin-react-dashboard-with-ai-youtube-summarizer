@@ -5,7 +5,7 @@ const theme: ThemeConfig = {
   algorithm: antTheme.darkAlgorithm,
   token: {
     fontSize: 14,
-    colorPrimary: '#8b5cf6', // Violet 500
+    colorPrimary: '#3b82f6', // Blue 500
     colorBgBase: '#050505', // Deep Dark Background
     colorBgContainer: '#0a0a0a', // Slightly lighter
     borderRadius: 16, // More rounded like DA
@@ -17,7 +17,7 @@ const theme: ThemeConfig = {
     Button: {
       controlHeight: 44,
       borderRadius: 22,
-      primaryShadow: '0 4px 14px 0 rgba(139, 92, 246, 0.4)', // Violet Glow
+      primaryShadow: '0 4px 14px 0 rgba(59, 130, 246, 0.4)', // Blue Glow
       defaultBg: 'rgba(255,255,255,0.05)',
       defaultBorderColor: 'rgba(255,255,255,0.1)',
       defaultColor: '#ededed',

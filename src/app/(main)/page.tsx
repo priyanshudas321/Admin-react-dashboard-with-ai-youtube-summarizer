@@ -45,8 +45,8 @@ export default function Home() {
   return (
     <div style={{ 
       minHeight: '100vh', 
-      background: '#111315',
-      backgroundImage: 'radial-gradient(circle at 50% 0%, #1e1e24 0%, #111315 70%)',
+      background: '#000000',
+      backgroundImage: 'radial-gradient(circle at 50% 0%, #111315 0%, #000000 70%)',
       overflowX: 'hidden',
       position: 'relative'
     }}>
@@ -59,7 +59,7 @@ export default function Home() {
             left: '5%', 
             width: 400, 
             height: 400, 
-            background: '#8b5cf6', 
+            background: '#3b82f6', 
             borderRadius: '50%', 
             filter: 'blur(150px)', 
             opacity: 0.15, 
@@ -75,7 +75,7 @@ export default function Home() {
             right: '10%', 
             width: 500, 
             height: 500, 
-            background: '#3b82f6', 
+            background: '#60a5fa', 
             borderRadius: '50%', 
             filter: 'blur(150px)', 
             opacity: 0.1, 
@@ -91,7 +91,7 @@ export default function Home() {
             left: '20%', 
             width: 300, 
             height: 300, 
-            background: '#8b5cf6', 
+            background: '#3b82f6', 
             borderRadius: '50%', 
             filter: 'blur(120px)', 
             opacity: 0.1, 
@@ -112,12 +112,12 @@ export default function Home() {
           zIndex: 100
       }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <RocketOutlined style={{ fontSize: 24, color: '#8b5cf6' }} className="animate-wobble" />
-              <Title level={4} style={{ margin: 0, color: 'white' }}>Gatekeeper</Title>
+              <RocketOutlined style={{ fontSize: 24, color: '#3b82f6' }} className="animate-wobble" />
+              <Title level={4} style={{ margin: 0, color: 'white', fontFamily: 'var(--font-outfit)' }}>Gatekeeper</Title>
           </div>
           <Space>
               <Button type="text" style={{ color: '#808191' }} onClick={() => router.push('/login')}>Login</Button>
-              <Button type="primary" shape="round" icon={<LoginOutlined />} className="animate-glow" onClick={() => router.push('/signup')}>Sign Up</Button>
+              <Button type="primary" shape="round" icon={<LoginOutlined />} className="animate-glow" onClick={() => router.push('/signup')} style={{ background: '#3b82f6', borderColor: '#3b82f6' }}>Sign Up</Button>
           </Space>
       </div>
 
@@ -130,10 +130,11 @@ export default function Home() {
                 fontWeight: 800, 
                 letterSpacing: '-2px',
                 marginBottom: 20,
-                lineHeight: 1.1
+                lineHeight: 1.1,
+                fontFamily: 'var(--font-outfit)'
             }}>
                 Secure Access <br /> 
-                <span style={{ color: '#8b5cf6' }}>
+                <span style={{ color: '#3b82f6' }}>
                     <TypewriterText text="Made Simple." />
                 </span>
             </Title>
@@ -141,7 +142,7 @@ export default function Home() {
                 The next-generation dashboard for managing users, permissions, and enterprise security with ease.
             </Paragraph>
             <Space size="middle">
-                <Button type="primary" size="large" style={{ height: 50, padding: '0 40px', fontSize: 16 }} className="animate-glow" onClick={() => router.push('/signup')}>
+                <Button type="primary" size="large" style={{ height: 50, padding: '0 40px', fontSize: 16, background: '#3b82f6', borderColor: '#3b82f6' }} className="animate-glow" onClick={() => router.push('/signup')}>
                     Get Started
                 </Button>
                 <Button size="large" type="default" ghost style={{ height: 50, padding: '0 40px', fontSize: 16, borderColor: '#272B30', color: 'white' }} onClick={() => router.push('/login')}>
@@ -155,7 +156,7 @@ export default function Home() {
             <div style={{ 
                 width: 200, 
                 height: 200, 
-                background: 'linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%)', 
+                background: 'linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%)', 
                 borderRadius: '50%', 
                 filter: 'blur(60px)', 
                 opacity: 0.3,
@@ -169,9 +170,9 @@ export default function Home() {
           <Row gutter={[24, 24]}>
               <Col xs={24} md={8}>
                 <ScrollReveal delay={100}>
-                  <Card className="glass-card card-hover" variant="borderless" style={{ height: '100%' }}>
-                      <SafetyCertificateOutlined style={{ fontSize: 32, color: '#8b5cf6', marginBottom: 20 }} />
-                      <Title level={4} style={{ color: 'white' }}>Enterprise Security</Title>
+                  <Card className="premium-card card-hover" variant="borderless" style={{ height: '100%' }}>
+                      <SafetyCertificateOutlined style={{ fontSize: 32, color: '#3b82f6', marginBottom: 20 }} />
+                      <Title level={4} style={{ color: 'white', fontFamily: 'var(--font-outfit)' }}>Enterprise Security</Title>
                       <Paragraph style={{ color: '#808191' }}>
                           Bank-grade encryption and secure authentication flows to keep your data safe.
                       </Paragraph>
@@ -180,9 +181,9 @@ export default function Home() {
               </Col>
               <Col xs={24} md={8}>
                 <ScrollReveal delay={300}>
-                  <Card className="glass-card card-hover" variant="borderless" style={{ height: '100%' }}>
-                      <ThunderboltOutlined style={{ fontSize: 32, color: '#3b82f6', marginBottom: 20 }} />
-                      <Title level={4} style={{ color: 'white' }}>Lightning Fast</Title>
+                  <Card className="premium-card card-hover" variant="borderless" style={{ height: '100%' }}>
+                      <ThunderboltOutlined style={{ fontSize: 32, color: '#60a5fa', marginBottom: 20 }} />
+                      <Title level={4} style={{ color: 'white', fontFamily: 'var(--font-outfit)' }}>Lightning Fast</Title>
                       <Paragraph style={{ color: '#808191' }}>
                           Optimized for speed with server-side rendering and efficient database queries.
                       </Paragraph>
@@ -191,9 +192,9 @@ export default function Home() {
               </Col>
               <Col xs={24} md={8}>
                 <ScrollReveal delay={500}>
-                  <Card className="glass-card card-hover" variant="borderless" style={{ height: '100%' }}>
-                      <TeamOutlined style={{ fontSize: 32, color: '#8b5cf6', marginBottom: 20 }} />
-                      <Title level={4} style={{ color: 'white' }}>Admin Control</Title>
+                  <Card className="premium-card card-hover" variant="borderless" style={{ height: '100%' }}>
+                      <TeamOutlined style={{ fontSize: 32, color: '#3b82f6', marginBottom: 20 }} />
+                      <Title level={4} style={{ color: 'white', fontFamily: 'var(--font-outfit)' }}>Admin Control</Title>
                       <Paragraph style={{ color: '#808191' }}>
                           Comprehensive tools to manage users, approvals, and system settings.
                       </Paragraph>
